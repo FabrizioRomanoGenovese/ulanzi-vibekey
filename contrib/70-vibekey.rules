@@ -1,0 +1,14 @@
+# Let whoever is logged in on the seat use the AU05 (rw on its hidraw nodes, no group, no root).
+# Install:  sudo cp contrib/70-vibekey.rules /etc/udev/rules.d/ && sudo udevadm control --reload && sudo udevadm trigger
+#
+# The name matters: uaccess only works from a file that sorts before 73-seat-late.rules.
+#
+# Optionally start a systemd *user* service when the unit shows up (the dongle, or the unit connecting over
+# Bluetooth), by adding  TAG+="systemd", ENV{SYSTEMD_USER_WANTS}+="my-vibekey.service"  to either line.
+# "Wants", not "binds": the dongle re-enumerates every few seconds while nobody holds its nodes open,
+# so the service must survive those resets (vibekey.serve does).
+
+# 2.4 GHz USB dongle
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="fff1", ATTRS{idProduct}=="00dd", TAG+="uaccess"
+# The unit itself, paired over Bluetooth (BlueZ makes a uhid node with no USB attributes, hence KERNELS)
+SUBSYSTEM=="hidraw", KERNELS=="0005:FFF1:00DC.*", TAG+="uaccess"

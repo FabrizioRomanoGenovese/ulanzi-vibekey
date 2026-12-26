@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vibekey"
+version = "0.1.0"
+description = "Driver for the Ulanzi Vibe Key AU05 (USB dongle or Bluetooth): control events, LEDs, a service loop. Standard library only."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+classifiers = [
+  "Operating System :: POSIX :: Linux",
+  "Topic :: System :: Hardware :: Hardware Drivers",
+  "Programming Language :: Python :: 3",
+]
+
+[project.scripts]
+vibekey = "vibekey.cli:main"
+
+[tool.setuptools]
+packages = ["vibekey"]
